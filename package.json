@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "nodejs-app",
   "version": "1.0.0",
   "description": "Node.js application for reusable GitHub Actions workflow testing",
