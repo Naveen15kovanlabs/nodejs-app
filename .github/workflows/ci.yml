@@ -8,6 +8,6 @@ on:
 
 jobs:
   nodejs-ci:
-    uses: Naveen15github/kovanlabs-ci-workflows/.github/workflows/nodejs-ci.yml@main
+    uses: Naveen15kovanlabs/kovanlabs-ci-workflows/.github/workflows/nodejs-ci.yml@main
     with:
       node-version: "22"
