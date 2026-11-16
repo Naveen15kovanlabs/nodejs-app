@@ -1,0 +1,13 @@
+﻿name: Node.js App CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  nodejs-ci:
+    uses: Naveen15github/kovanlabs-ci-workflows/.github/workflows/nodejs-ci.yml@main
+    with:
+      node-version: "22"

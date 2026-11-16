@@ -1,0 +1,14 @@
+﻿{
+  "name": "nodejs-app",
+  "version": "1.0.0",
+  "description": "Node.js application for reusable GitHub Actions workflow testing",
+  "main": "app.js",
+  "scripts": {
+    "lint": "eslint .",
+    "test": "jest"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0",
+    "jest": "^30.0.0"
+  }
+}
