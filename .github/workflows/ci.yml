@@ -1,4 +1,5 @@
-﻿name: Node.js App CI
+﻿
+name: Node.js Application CI
 
 on:
   push:
@@ -6,8 +7,21 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
-  nodejs-ci:
+  ci:
     uses: Naveen15kovanlabs/kovanlabs-ci-workflows/.github/workflows/nodejs-ci.yml@main
     with:
       node-version: "22"
+    secrets:
+      CI_TOKEN: ${{ secrets.CI_TOKEN }}
+
+  report:
+    needs: ci
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Display Node.js CI result
+        run: echo "Node.js CI Result - ${{ needs.ci.outputs.test-result }}"
