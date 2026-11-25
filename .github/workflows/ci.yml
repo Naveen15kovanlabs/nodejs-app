@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   ci:
-    uses: Naveen15kovanlabs/kovanlabs-ci-workflows/.github/workflows/ci.yml@main
+    uses: Naveen15kovanlabs/kovanlabs-ci-workflows/.github/workflows/ci.yml@v1.0.0
     with:
       app-type: node
       node-version: "22"
