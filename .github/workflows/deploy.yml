@@ -1,0 +1,56 @@
+﻿name: Environment Deployment
+
+on:
+  workflow_run:
+    workflows:
+      - Node.js Application CI
+    types:
+      - completed
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-dev:
+    name: Deploy to Dev
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment: dev
+
+    steps:
+      - name: Deploy to Development
+        run: |
+          echo "Deploying application to Development"
+          echo "Environment: ${{ vars.APP_ENV }}"
+          echo "Application URL: ${{ vars.APP_URL }}"
+          echo "Deployment successful!"
+
+  deploy-staging:
+    name: Deploy to Staging
+    needs: deploy-dev
+    runs-on: ubuntu-latest
+    environment: staging
+
+    steps:
+      - name: Deploy to Staging
+        run: |
+          echo "Deploying application to Staging"
+          echo "Environment: ${{ vars.APP_ENV }}"
+          echo "Application URL: ${{ vars.APP_URL }}"
+          echo "Deployment successful!"
+
+  deploy-prod:
+    name: Deploy to Production
+    needs: deploy-staging
+    runs-on: ubuntu-latest
+    environment: prod
+
+    steps:
+      - name: Deploy to Production
+        run: |
+          echo "Deploying application to Production"
+          echo "Environment: ${{ vars.APP_ENV }}"
+          echo "Application URL: ${{ vars.APP_URL }}"
+          echo "Production deployment successful!"
